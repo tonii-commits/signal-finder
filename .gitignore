@@ -1,0 +1,6 @@
+# real lists and results stay on your computer
+data/
+output/
+.env
+__pycache__/
+*.pyc

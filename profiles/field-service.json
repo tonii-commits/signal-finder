@@ -1,0 +1,138 @@
+{
+  "name": "Field-service add-on",
+  "question": "Who already runs a field-service CRM that an add-on tool could plug into?",
+  "software": [
+    {
+      "name": "Jobber",
+      "domains": [
+        "getjobber.com"
+      ],
+      "ignore_hosts": [
+        "getjobber.com",
+        "www.getjobber.com",
+        "blog.getjobber.com",
+        "academy.getjobber.com"
+      ]
+    },
+    {
+      "name": "Housecall Pro",
+      "domains": [
+        "housecallpro.com"
+      ],
+      "ignore_hosts": [
+        "housecallpro.com",
+        "www.housecallpro.com"
+      ]
+    },
+    {
+      "name": "ServiceTitan",
+      "domains": [
+        "servicetitan.com",
+        "servicetitan.io"
+      ],
+      "ignore_hosts": [
+        "servicetitan.com",
+        "www.servicetitan.com"
+      ]
+    },
+    {
+      "name": "Workiz",
+      "domains": [
+        "workiz.com"
+      ],
+      "ignore_hosts": [
+        "workiz.com",
+        "www.workiz.com"
+      ]
+    },
+    {
+      "name": "GoHighLevel",
+      "domains": [
+        "leadconnectorhq.com",
+        "msgsndr.com"
+      ]
+    },
+    {
+      "name": "Calendly",
+      "domains": [
+        "calendly.com"
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "key": "hiring",
+      "label": "hiring now",
+      "patterns": [
+        "\\b(we(?:'|’)?re|we are|now) hiring\\b",
+        "\\bjoin our (team|crew)\\b",
+        "\\bapply (now|today) (to|for) (a |our )?(job|position|crew)"
+      ]
+    },
+    {
+      "key": "new_location",
+      "label": "new location",
+      "patterns": [
+        "\\bnew (location|office|branch|showroom)\\b",
+        "\\bnow (serving|open in)\\b",
+        "\\bnow also serving\\b"
+      ]
+    },
+    {
+      "key": "franchise",
+      "label": "franchise",
+      "patterns": [
+        "\\bindependently owned and operated\\b",
+        "\\bfranchise (opportunit|owner|location)"
+      ]
+    },
+    {
+      "key": "financing",
+      "label": "offers financing",
+      "patterns": [
+        "\\bfinancing (is )?(available|options)\\b",
+        "\\bflexible financing\\b"
+      ]
+    },
+    {
+      "key": "manual_intake",
+      "label": "quotes by phone only",
+      "patterns": [
+        "\\bcall (us )?(today )?for (a|your) (free )?(quote|estimate)\\b"
+      ]
+    }
+  ],
+  "scoring": {
+    "software": {
+      "Jobber": 45,
+      "Housecall Pro": 45,
+      "GoHighLevel": 30,
+      "ServiceTitan": 5
+    },
+    "other_software": 10,
+    "no_software_found": 0,
+    "signals": {
+      "hiring": 12,
+      "new_location": 8,
+      "manual_intake": 5
+    },
+    "trades": {
+      "landscap": 20,
+      "lawn": 20,
+      "hvac": 15,
+      "plumb": 15,
+      "electric": 15,
+      "tree": 10,
+      "cleaning": 5
+    },
+    "reviews": {
+      "min": 20,
+      "max": 300,
+      "points": 15
+    },
+    "tiers": {
+      "A": 70,
+      "B": 45
+    }
+  }
+}

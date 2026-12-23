@@ -1,0 +1,128 @@
+{
+  "name": "B2B growth team",
+  "question": "Which software companies are building out sales and already run a CRM?",
+  "software": [
+    {
+      "name": "HubSpot",
+      "domains": [
+        "hs-scripts.com",
+        "hsforms.net",
+        "hsforms.com",
+        "hubspotpagebuilder.com"
+      ]
+    },
+    {
+      "name": "Salesforce",
+      "domains": [
+        "force.com",
+        "pardot.com",
+        "salesforceliveagent.com"
+      ]
+    },
+    {
+      "name": "Marketo",
+      "domains": [
+        "marketo.net",
+        "marketo.com"
+      ],
+      "ignore_hosts": [
+        "marketo.com",
+        "www.marketo.com"
+      ]
+    },
+    {
+      "name": "Intercom",
+      "domains": [
+        "intercom.io",
+        "intercomcdn.com"
+      ]
+    },
+    {
+      "name": "Chili Piper",
+      "domains": [
+        "chilipiper.com"
+      ],
+      "ignore_hosts": [
+        "chilipiper.com",
+        "www.chilipiper.com"
+      ]
+    },
+    {
+      "name": "Calendly",
+      "domains": [
+        "calendly.com"
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "key": "hiring_sales",
+      "label": "hiring for sales",
+      "patterns": [
+        "\\b(account executive|sales development representative|SDR|BDR|sales manager|head of sales)s?\\b"
+      ]
+    },
+    {
+      "key": "hiring",
+      "label": "hiring now",
+      "patterns": [
+        "\\b(we(?:'|’)?re|we are|now) hiring\\b",
+        "\\bjoin our team\\b",
+        "\\bopen (roles|positions)\\b"
+      ]
+    },
+    {
+      "key": "funding",
+      "label": "recent funding",
+      "patterns": [
+        "\\braised \\$\\d",
+        "\\b(seed|series [a-d]) (round|funding|led by)\\b"
+      ]
+    },
+    {
+      "key": "sales_led",
+      "label": "sales-led motion",
+      "patterns": [
+        "\\b(book|request|schedule|get) a demo\\b",
+        "\\btalk to sales\\b"
+      ]
+    },
+    {
+      "key": "self_serve",
+      "label": "self-serve signup",
+      "patterns": [
+        "\\bstart (your |a )?free trial\\b",
+        "\\bsign up (for )?free\\b"
+      ]
+    }
+  ],
+  "scoring": {
+    "software": {
+      "HubSpot": 30,
+      "Salesforce": 25,
+      "Marketo": 15,
+      "Chili Piper": 10,
+      "Intercom": 10,
+      "Calendly": 10
+    },
+    "other_software": 5,
+    "no_software_found": 0,
+    "signals": {
+      "hiring_sales": 30,
+      "funding": 20,
+      "hiring": 5,
+      "sales_led": 15,
+      "self_serve": 5
+    },
+    "trades": {},
+    "reviews": {
+      "min": 0,
+      "max": 0,
+      "points": 0
+    },
+    "tiers": {
+      "A": 70,
+      "B": 40
+    }
+  }
+}
